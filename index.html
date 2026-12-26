@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f28c45">
+<meta name="description" content="Kotoba Journey - belajar 20 kosakata Jepang setiap hari.">
+<title>Kotoba Journey</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">こ</span><span><b>Kotoba Journey</b><small>日本語を毎日少しずつ。</small></span></a>
+    <button class="icon-btn" id="installBtn" hidden>＋ Install</button>
+  </header>
+
+  <main>
+    <section id="homePage" class="page active">
+      <div class="hero">
+        <div>
+          <p class="eyebrow">YOUR DAILY JAPANESE COMPANION</p>
+          <h1>今日も頑張ろう！<br><span>Yuk, belajar hari ini.</span></h1>
+          <p class="muted">20 kosakata sehari. Sedikit demi sedikit, jadi terbiasa.</p>
+        </div>
+        <div class="sakura">🌸</div>
+      </div>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Target hari ini</span><strong id="todayCount">0/20</strong><small>kotoba dipelajari</small></article>
+        <article class="stat-card"><span>Streak</span><strong id="streakCount">0 🔥</strong><small>hari berturut-turut</small></article>
+        <article class="stat-card"><span>Total dikuasai</span><strong id="masteredCount">0</strong><small>kotoba ditandai hafal</small></article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">DAILY LEARNING</p><h2>Jadwal belajarmu</h2></div><span class="date-pill" id="todayDate"></span></div>
+      <div class="session-grid">
+        <article class="session-card morning">
+          <div class="session-icon">☀️</div><span class="session-label">SESI PAGI</span><h3>10 Kotoba Baru</h3>
+          <p>Mulai hari dengan kosakata baru.</p><div class="session-progress"><span id="morningProgress"></span></div>
+          <small id="morningText">0 dari 10 selesai</small>
+          <button class="primary-btn" data-action="study" data-session="morning">Mulai belajar →</button>
+        </article>
+        <article class="session-card evening">
+          <div class="session-icon">🌙</div><span class="session-label">SESI MALAM</span><h3>10 Kotoba Baru</h3>
+          <p>Lanjutkan target kosakata harianmu.</p><div class="session-progress"><span id="eveningProgress"></span></div>
+          <small id="eveningText">0 dari 10 selesai</small>
+          <button class="primary-btn dark-btn" data-action="study" data-session="evening">Mulai belajar →</button>
+        </article>
+      </div>
+      <div class="section-heading"><div><p class="eyebrow">BEFORE YOU SLEEP</p><h2>Night Quiz</h2></div><span class="moon">🌙</span></div>
+      <article class="quiz-banner"><div><h3>Sudah hafal 20 kotoba hari ini?</h3><p>Uji ingatanmu dengan kuis arti kosakata Jepang.</p></div><button class="light-btn" data-action="quiz">Mulai Quiz</button></article>
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Menu belajar</h2></div></div>
+      <div class="menu-grid">
+        <button class="menu-card" data-action="levels"><span>📚</span><b>JLPT & Minna</b><small>N5 sampai N2</small></button>
+        <button class="menu-card" data-action="kanji"><span>✍️</span><b>Kanji Practice</b><small>Latihan menulis</small></button>
+        <button class="menu-card" data-action="review"><span>🔁</span><b>Review</b><small>Kata yang belum hafal</small></button>
+        <button class="menu-card" data-action="progress"><span>📈</span><b>My Progress</b><small>Perkembangan belajar</small></button>
+      </div>
+    </section>
+
+    <section id="studyPage" class="page">
+      <button class="back-btn" data-action="home">← Dashboard</button>
+      <div class="study-header"><p class="eyebrow" id="studyEyebrow">SESI PAGI</p><h1 id="studyTitle">10 Kotoba Baru</h1><p class="muted">Pelajari kanji, cara baca, arti, dan contoh kalimat.</p></div>
+      <div class="study-count"><span id="cardNumber">1 / 10</span><span id="cardLevel" class="level-tag">N5</span></div>
+      <article class="word-card">
+        <div class="word-top"><span id="wordCategory">Daily life</span><button class="sound-btn" id="speakWord" title="Dengarkan pelafalan">🔊</button></div>
+        <div class="word-main"><h2 id="wordKanji">食べる</h2><p id="wordKana">たべる</p><p id="wordRomaji">taberu</p></div>
+        <div class="translation-grid">
+          <div><small>🇮🇩 INDONESIA</small><strong id="wordId">Makan</strong></div>
+          <div><small>🇬🇧 ENGLISH</small><strong id="wordEn">To eat</strong></div>
+        </div>
+        <div class="example-box"><small>CONTOH KALIMAT</small><p id="exampleJp">毎日ご飯を食べます。</p><p id="exampleKana">まいにち ごはんを たべます。</p><p id="exampleId">Saya makan setiap hari.</p><p id="exampleEn">I eat every day.</p></div>
+        <div class="kanji-note"><b>✍️ Catatan kanji</b><p id="kanjiNote">食 berarti makan. Perhatikan bentuk dan urutan goresannya.</p></div>
+      </article>
+      <div class="remember-row"><button class="remember-btn no" id="notRemember">× Belum hafal</button><button class="remember-btn yes" id="remember">✓ Sudah hafal</button></div>
+      <p class="small-note">Tandai dengan jujur. Kata yang belum hafal akan masuk menu Review.</p>
+    </section>
+
+    <section id="quizPage" class="page">
+      <button class="back-btn" data-action="home">← Dashboard</button>
+      <div class="study-header"><p class="eyebrow">NIGHT REVIEW</p><h1>Night Quiz 🌙</h1><p class="muted">Pilih arti yang tepat. Kuis mengambil kosakata hari ini.</p></div>
+      <div id="quizArea"></div>
+    </section>
+
+    <section id="levelsPage" class="page">
+      <button class="back-btn" data-action="home">← Dashboard</button>
+      <p class="eyebrow">LEARNING LIBRARY</p><h1>JLPT & Minna no Nihongo</h1>
+      <p class="muted">Pilih level untuk melihat contoh kosakata yang tersedia di aplikasi.</p>
+      <div class="filter-row" id="levelFilters"><button class="filter active" data-level="ALL">Semua</button><button class="filter" data-level="N5">N5</button><button class="filter" data-level="N4">N4</button><button class="filter" data-level="N3">N3</button><button class="filter" data-level="N2">N2</button></div>
+      <div id="libraryList" class="library-list"></div>
+      <p class="small-note">Catatan: daftar bawaan adalah contoh awal, bukan daftar resmi lengkap JLPT atau salinan buku Minna no Nihongo. Tambahkan kosakata dari buku milikmu untuk membuat materi sesuai bab.</p>
+    </section>
+
+    <section id="kanjiPage" class="page">
+      <button class="back-btn" data-action="home">← Dashboard</button>
+      <p class="eyebrow">WRITE & REMEMBER</p><h1>Kanji Practice ✍️</h1>
+      <p class="muted">Latih menulis kanji di area kosong menggunakan jari atau mouse.</p>
+      <div class="kanji-practice-card"><div class="practice-kanji" id="practiceKanji">日</div><div><b id="practiceMeaning">Hari / matahari</b><p id="practiceReading" class="muted">ひ・にち</p></div></div>
+      <section class="stroke-guide">
+        <div class="stroke-heading"><div><p class="eyebrow">STEP BY STEP</p><h2>Urutan Goresan</h2><p class="muted">Ikuti nomor dan arah penulisan dari goresan pertama.</p></div><button class="secondary-btn" id="replayStrokes">↻ Ulangi</button></div>
+        <div class="stroke-stage"><div class="stroke-number" id="strokeNumber">Goresan 1 / 4</div><div class="stroke-diagram" id="strokeDiagram" aria-label="Diagram urutan goresan kanji"></div><div class="stroke-instruction" id="strokeInstruction">Ikuti nomor dan arah panah pada kanji.</div></div>
+        <div class="stroke-progress" id="strokeProgress"></div>
+        <div class="stroke-actions"><button class="secondary-btn" id="prevStroke">← Sebelumnya</button><button class="primary-btn" id="nextStroke">Goresan berikutnya →</button></div>
+        <p class="small-note">Diagram memperlihatkan bentuk kanji utuh, nomor setiap goresan, dan arah penulisannya. Goresan aktif akan disorot.</p>
+      </section>
+      <canvas id="writingCanvas" width="700" height="420" aria-label="Area latihan menulis kanji"></canvas>
+      <div class="canvas-actions"><button class="secondary-btn" id="clearCanvas">Hapus tulisan</button><button class="primary-btn" id="nextKanji">Kanji berikutnya →</button></div>
+      <p class="small-note">Area ini untuk latihan manual. Pemeriksaan otomatis urutan goresan belum tersedia.</p>
+    </section>
+
+    <section id="reviewPage" class="page">
+      <button class="back-btn" data-action="home">← Dashboard</button>
+      <p class="eyebrow">REPEAT TO REMEMBER</p><h1>Review Kotoba 🔁</h1><p class="muted">Kosakata yang kamu tandai belum hafal.</p>
+      <div id="reviewList" class="library-list"></div>
+    </section>
+
+    <section id="progressPage" class="page">
+      <button class="back-btn" data-action="home">← Dashboard</button>
+      <p class="eyebrow">YOUR JOURNEY</p><h1>My Progress 📈</h1>
+      <div class="stats-grid">
+        <article class="stat-card"><span>Sudah hafal</span><strong id="pMastered">0</strong><small>kosakata</small></article>
+        <article class="stat-card"><span>Perlu review</span><strong id="pReview">0</strong><small>kosakata</small></article>
+        <article class="stat-card"><span>Total kuis</span><strong id="pQuiz">0</strong><small>percobaan</small></article>
+      </div>
+      <article class="plain-card"><h3>Riwayat Night Quiz</h3><div id="quizHistory" class="history-list">Belum ada hasil kuis.</div></article>
+      <button class="secondary-btn" id="resetData">Reset semua progres</button>
+    </section>
+  </main>
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-action="home"><span>⌂</span>Home</button>
+    <button class="nav-item" data-action="study" data-session="morning"><span>📖</span>Belajar</button>
+    <button class="nav-item" data-action="quiz"><span>✎</span>Quiz</button>
+    <button class="nav-item" data-action="progress"><span>▥</span>Progress</button>
+  </nav>
+</div>
+<div id="toast" class="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
